@@ -1,0 +1,22 @@
+name: Check interval computations
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests and checks on the archived data
+        run: |
+          python3 -B experiments/test_model.py -v
+          python3 -B experiments/verify.py

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint and the version of this software used in your work."
+type: software
+title: "Weighted interval coverings from period-two quadratic irrationals"
+version: "1.0.0"
+authors:
+  - family-names: "Guimarães"
+    given-names: "Gabriel Magalhães Nunes"
+    orcid: "https://orcid.org/0000-0001-6289-2233"
+license: CC-BY-4.0
+repository-code: "https://github.com/gabrielguimaraessani/weighted-interval-coverings"
+keywords:
+  - periodic continued fractions
+  - quadratic irrationals
+  - interval coverings
+  - connected components
+  - exact computation
+preferred-citation:
+  type: generic
+  title: "Weighted interval coverings from period-two quadratic irrationals"
+  authors:
+    - family-names: "Guimarães"
+      given-names: "Gabriel Magalhães Nunes"
+      orcid: "https://orcid.org/0000-0001-6289-2233"
+  year: 2026
+  version: "1.0.0"
+  notes: "Preprint for independent review."

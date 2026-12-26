@@ -1,0 +1,398 @@
+\section{Connecting successive cores}\label{app:chain}
+
+A contact between two unions of intervals need not join their main
+components. We track a specified interval inside each union and allow
+the target from one stage to contribute again in the next stage.
+
+\begin{proposition}\label{prop:chain}
+Let $m\ge84$, $K=\lfloor m/2\rfloor$ and $w=244$. For $24\le i\le K$,
+let $A_i$ be the contribution of $(1,i)$ in stage $i$, and denote by
+$\mathcal K_i$ its core, the union of the cells with
+\[
+       \lceil Y_i\rceil\le j\le\lfloor X_i\rfloor-3.
+\]
+Each $\mathcal K_i$ is a nonempty interval containing $Y_i^3$.
+For $24\le q<K$, the cores $\mathcal K_q$ and $\mathcal K_{q+1}$
+lie in one connected component of
+\[
+             A_q\cup A_{q+1}\cup S_{q+1}(1,q),
+\]
+where $S_{q+1}(1,q)$ is the contribution of $(1,q)$ in stage $q+1$.
+\end{proposition}
+
+We prove the proposition in several steps. The argument concerns the
+finite model of this paper, with closure taken after projecting
+positive-length windows. All comparisons are exact.
+Terminating decimals denote rational constants.
+
+\subsection{Bounds on the stages}
+
+Recall that $H_i=1+i\lambda$, $a_i=m-2i/\lambda$ and
+$N_i=H_i a_i=m(1+2i)-2i^2$, so that
+\[
+ Y_i=\frac{N_i^2}{16\Delta},\qquad C_i=\frac{16\Delta H_i}{a_i^2},
+ \qquad X_i=Y_i\left(\frac{H_{i+1}}{H_i}\right)^3.
+\]
+For $24\le i\le K$, $Y_i$ increases with $i$. It also increases with
+$m$ at fixed $i$ for $m\ge2i$, by the expression
+$16Y_i=(1+2i-2i^2/m)^2/(1+2/m)$. Thus
+\[
+       Y_i\ge Y_{24}(84)>76,\qquad
+       Y_i\ge Y_i(2i)=\frac{i(i+1)}{16}.
+\]
+Here $Y_i(M)$ means evaluation of the formula at $m=M$.
+The first inequality for $i<32$ and the second for $i\ge32$ give
+$Y_i>2i+1$. In particular
+\begin{equation}\label{eq:chain-width}
+ X_i-Y_i>\frac{3Y_i}{i+1/2}>6,\qquad X_i>82.
+\end{equation}
+Also $X_i$ is irrational. Indeed $H_{i+1}/H_i>1$, whereas its
+conjugate lies in $(0,1)$ since
+$\overline H_{i+1}=1-2(i+1)/(m+\sqrt{\Delta})>0$. The conjugates
+of $X_i$ are therefore distinct.
+
+The exclusion test for $p\ge2$ applies since
+$3N_i^2/(4\Delta)=12Y_i>36$. All remaining rows have the form
+$(1,r)$ with $0\le r\le i$, so their heights are at most $H_i$.
+The stage is a single window from $H_i^3$ to $H_{i+1}^3$ since
+$C_i<H_i^3$, with no inner cut at a row height cubed. The leading
+weight bound permits every positive integer $j<X_i$.
+
+\subsection{Realization of the phase constraints}\label{sec:chain-phase}
+
+Consider a target $(1,i)$ with $24\le i\le K$, either in its own
+stage or, when $i<K$, in stage $i+1$ if present. Let $s_i$ be the
+maximum step for this target, given by Lemma~\ref{lem:steps}.
+For each cell choose one state attaining $s_i$ and use all the
+competitor steps from that same state. Write $v=\tau/C_i$ and
+$W=jH_i$. The candidate window before imposing phases is the
+intersection of the stage with
+\[
+ j\le v\le j+1+s_i,\qquad
+ \tau\ge k_r C_r,\qquad k_r=\left\lceil W/H_r\right\rceil
+\]
+for each competing row $r$. We assume that the row and index pass
+the enumeration bounds. The additional cap $\tau\le64W^3$ is
+redundant since $H_{i+2}/H_i<2$ and $j\ge1$.
+
+\begin{lemma}\label{lem:chain-phase}
+Every such window of positive length projects, after imposing the
+phase conditions and taking closure, onto the full interval
+\[
+       [j^3Y_i/v_{\max},\,j^3Y_i/v_{\min}].
+\]
+\end{lemma}
+
+\begin{proof}
+Fix an interior value of $\tau$. For a competitor with actual step
+$\sigma_r$, the constraint disappears once $\tau/C_r\ge k_r+\sigma_r$.
+Otherwise we need a phase in $(0,U_r)$ modulo $\sigma_r$, where
+\[
+ G(r)=\tau/C_r-W/H_r,\qquad
+ G(r)-1<U_r=\tau/C_r-k_r\le G(r).
+\]
+Here $U_r>0$ by interiority. The target phase can be taken in
+$(\max\{0,v-j-1\},\min\{v-j,s_i\})$.
+We construct one affine function of $r$ with values in these
+intervals even before reducing modulo each step.
+
+Set $A=m+2/\lambda^2$, $B=2/\lambda^2$ and
+$\beta=\tau/(16\Delta)$. As a function of $h=H_r$,
+\[
+ G=(\beta A^2-W)/h-2\beta AB+\beta B^2h.
+\]
+Since $A-BH_i=a_i>0$ and $\beta a_i^2>W$, we have
+$\beta A^2-W>\beta B^2H_i^2$. Hence $G$ is strictly convex in $r$
+and decreasing for $0\le r\le i$.
+
+If $v\le j+1$, a sufficiently small positive constant works.
+If $v>j+1$, put $g=G(i)-1=v-j-1>0$. We have $g<\min\{v-j,s_i\}$
+and $g<U_r$ for every active $r<i$. Thus the constant
+$g+\varepsilon$ works for small $\varepsilon>0$ unless the row
+$i+1$ is active with $U_{i+1}\le g$. In this last case take the
+line with values $g+\varepsilon$ at $i$ and $U_{i+1}-\varepsilon$
+at $i+1$. At $\varepsilon=0$ its extension to $r<i$ is positive.
+It lies below $G(r)-1$ there, since its slope exceeds
+$G(i+1)-G(i)$ and $G$ is strictly convex. The finitely many strict
+inequalities on the left persist for sufficiently small positive
+$\varepsilon$, which also gives the required values at $i,i+1$.
+
+This constructs simultaneous phases for the chosen state.
+If coefficients are restricted to a fundamental box, perturb the two
+coefficients within the open constraints to avoid the box boundaries,
+then reduce them modulo eight. The indices are integral and each step
+divides eight, so the residues are unchanged. The assertion now follows
+by projecting with $\alpha=j^3Y_i/v$ and taking closure.
+\end{proof}
+
+\subsection{A connected interval inside each stage}
+
+For a leading row $i$ set $b_i=\lambda/H_i$ and $d_i=2/(\lambda m-2i)$.
+Then
+\[
+ b_i=\frac1{i+1/\lambda}<\frac1{24},\qquad
+ \frac1m<d_i=\frac1{m+1/\lambda-i}<\frac1{42}.
+\]
+The lower limit on $v=\tau/C_i$ imposed by a competitor $i-\ell$,
+$\ell\ge1$, is
+\begin{equation}\label{eq:chain-earlier}
+ \left\lceil\frac j{1-\ell b_i}\right\rceil
+ \frac{1-\ell b_i}{(1+\ell d_i)^2}
+ <\frac{j+1-\ell b_i}{(1+\ell d_i)^2}
+ \le\frac{j+1-b_i}{(1+d_i)^2}.
+\end{equation}
+This follows from the ratios of $H_{i-\ell}$ and $a_{i-\ell}$
+to $H_i$ and $a_i$. In the leading stage, when $j\ge Y_i$, we obtain
+\begin{equation}\label{eq:chain-excess}
+ v_{\min}\le j+e_j,\qquad e_j=\max\{0,1-b_i-2jd_i\}<1.
+\end{equation}
+Indeed the excess over $j$ in the final fraction
+of \eqref{eq:chain-earlier} has numerator $1-b_i-2jd_i-jd_i^2$.
+
+We use the bound
+\begin{equation}\label{eq:chain-margin}
+ b_iY_i\ge\frac{2i+1}{8}\bigl(1-(2i+2)d_i\bigr)
+          \ge\frac{49}{8}-\frac{d_iY_i^2}{4}.
+\end{equation}
+For the first inequality use
+$b_iY_i=\lambda H_i/[16(1+2/m)(1+id_i)^2]$,
+$\lambda H_i>2(2i+1)$ and
+$(1+x)^{-2}(1+y)^{-1}\ge1-2x-y$ for $x,y\ge0$.
+The latter bound follows by applying $AB\ge A+B-1$ to the two factors.
+For the second use $Y_i>2i+1$.
+
+Every index of the core gives a positive-length window, since
+$v_{\max}=\min\{X_i,j+1+s_i\}\ge j+3$ and
+$v_{\min}<j+1$. If $e_j>0$, \eqref{eq:chain-margin} gives
+$j(1-e_j)=jb_i+2j^2d_i>6$. The same bound holds for $e_j=0$.
+Consequently
+\[
+ \frac{j^3}{j+e_j}>\frac{(j+1)^3}{j+4},
+ \qquad\text{since}\qquad
+ \frac{6j^2+4j+1}{(j+1)^3}<\frac6j<1-e_j .
+\]
+For two successive core indices the left endpoint of cell $j+1$
+uses a denominator at least $j+4$. Left endpoints increase with the
+index, so the last inequality proves overlap by
+Lemma~\ref{lem:chain-phase}.
+
+The first two indices $\lceil Y_i\rceil$ and $\lceil Y_i\rceil+1$
+belong to the core by \eqref{eq:chain-width}. The first left endpoint
+is at most $Y_i(Y_i+1)^3/(Y_i+4)<Y_i^3$, by monotonicity of
+$x^3/(x+3)$ for $x>0$. At $j=\lceil Y_i\rceil+1$ the right endpoint
+exceeds $j^3Y_i/(j+1)>Y_i^3$. This proves the assertion about
+$\mathcal K_i$.
+
+\subsection{An overlap test for consecutive stages}
+
+Fix $24\le q<K$ and abbreviate
+\[
+ Y=Y_q,\quad X=X_q,\quad V=Y_{q+1},\quad f=\lfloor X\rfloor,
+ \quad b=b_q,\quad d=d_q,\quad t=dX.
+\]
+Measure both stages in the increasing coordinate $z=\sqrt{\alpha/Y}$.
+Since $H_{q+1}/H_q=1+b$ and $a_{q+1}/a_q=1-d$, we have
+\begin{equation}\label{eq:chain-identity}
+ \begin{aligned}
+ X&=Y(1+b)^3,&
+ V&=Y(1+b)^2(1-d)^2,\\
+ \sqrt{V^3/Y}&=X(1-d)^3,&
+ X(1-d)^3/V&=(1+b)(1-d)>1.
+ \end{aligned}
+\end{equation}
+The strict inequality follows from $N_{q+1}>N_q$. As $Y^3<V^3$,
+the first core contains a point to the left of a point of the second
+core. It therefore suffices to extend the first component as far right
+as a verified left endpoint of the second component.
+
+Write $z_1$ for the left endpoint of $\mathcal K_{q+1}$ in this
+coordinate. The bound on the first core index gives
+\[
+ z_1\le X(1-d)^3\sqrt{\frac{(1+1/V)^3}{1+4/V}}
+       < X(1-d)^3(1-0.45/V).
+\]
+To check the last inequality, put $u=1/V$. Squaring and clearing
+the denominator reduces it to
+$0.1-6.3975u-0.19u^2>0$ for $0<u<1/76$. By
+\eqref{eq:chain-identity},
+\begin{equation}\label{eq:chain-target}
+ X-z_1>3t(1-d)+0.45.
+\end{equation}
+For the original target $(1,q)$ in either stage, any bound
+$v_{\min}\le j+e$, $e\ge0$, gives a lower bound
+on its right endpoint in coordinate $z$, namely
+\begin{equation}\label{eq:chain-right}
+ z_{\rm right}\ge \frac{j}{\sqrt{1+e/j}}\ge j-e/2.
+\end{equation}
+
+\paragraph{Direct overlap for $t\ge0.88$.}
+For $j\ge f-3>X-4$ we have $2jd>2(0.88)(1-4/82)>1$.
+Thus $e_j=0$ in \eqref{eq:chain-excess}. The connected interval
+reaches $z=f-3$. If $X\ge(f-2)^3/(f-3)^2$, append cell $f-2$.
+Its time limits are $f-2$ and $X$, so the displayed condition gives
+the required overlap and the new right endpoint is $f-2>X-3$.
+Otherwise
+\[
+ X-f<\frac{3}{f-3}+\frac{1}{(f-3)^2}<\frac{4}{X-4}.
+\]
+Either way the component reaches beyond $X-3-4/(X-4)$.
+Since $t<X/2$, the function $t(1-t/X)$ is increasing over the
+range in question, and
+\[
+ 3t(1-d)+0.45\ge3(0.88)(1-0.88/82)+0.45
+ >3.06>3+\frac4{X-4}.
+\]
+This proves direct overlap by \eqref{eq:chain-target}.
+
+\paragraph{Availability of the preceding row for $t<0.88$.}
+By $m=X/t+q-1/\lambda$ and $X>82$ we have $m>116$.
+Thus $Y\ge Y_{24}(117)>93$ and $X>99$. Repeating the argument
+gives $m>136$, $Y\ge Y_{24}(137)>101$ and $X>107$.
+
+The row $(1,q)$ is tested first after the leader at stage $q+1$.
+The internal exclusion quantity for this row is
+\[
+ \frac{H_{q+1}^3}{H_q}\,\frac{a_q^2-a_{q+1}^2}{4\Delta}
+ =4X\bigl(1-(1-d)^2\bigr)<8t<36.
+\]
+Thus the row is present. In units $v=\tau/C_q$ this stage starts
+at $X$ and has width
+\[
+       Y\bigl((1+2b)^3-(1+b)^3\bigr)>3Yb>7.
+\]
+Indeed $b>1/(q+1/2)$, and one can use $Y>101$ for $q\le36$
+and $Y\ge q(q+1)/16$ for $q\ge37$. The weight bound holds
+through $f+2$ since
+\[
+ \frac{f+2}{1+b}\le V+\frac{X(2d-d^2)+2}{1+b}
+      < V+4 < X_{q+1}-1 .
+\]
+All indices used in this stage for target $(1,q)$ lie in
+$[f-2,f+2]$, with $f-2\ge\lfloor X\rfloor-s_q$.
+The lower limit on $v$ imposed by the new leader is
+\begin{equation}\label{eq:chain-later}
+        \left\lceil\frac j{1+b}\right\rceil\frac{1+b}{(1-d)^2}
+                 <\frac{j+1+b}{(1-d)^2}.
+\end{equation}
+
+\paragraph{Extending a cell across the boundary for $t<0.4$.}
+Take $j=f-2$. We have $(j+2)(1-d)^2>j+1+b$ because
+$2d(j+2)\le2t<0.8$ and $b<1/24$.
+By \eqref{eq:chain-later} the new leader imposes a lower limit
+less than $j+2=f<X$. Earlier competitors impose less than $j+1$
+by \eqref{eq:chain-earlier}. The two pieces of cell $j$ therefore
+meet at $v=X$. Their combined window starts below $j+1$ and ends at
+$j+1+s_q$. This interval belongs to the component of $\mathcal K_q$.
+Indeed, putting $j-1$ in the successive overlap estimate for the core
+shows that the preceding cell ends past the new left endpoint.
+In the other direction, the new right endpoint in coordinate $\alpha$
+exceeds $j^3Y/(j+1)>(j-1)^2Y$, an upper bound for the preceding
+right endpoint.
+
+\subsection{The remaining transitions below the direct overlap bound}
+
+\paragraph{Step two.}
+Here $s_q=2$ and $s_{q+1}=4$ by Lemma~\ref{lem:steps}.
+Write $k=\lfloor V\rfloor$.
+On the next leading row in units of $C_{q+1}$ the lower time
+limit for $k-1$ is $V$, since previous competitors impose less
+than $k$. The lower limit for $k$ is strictly less than $k+1$.
+For $k-1,k,k+1$ the upper limits are $k+4,k+5,k+6$, respectively,
+by \eqref{eq:chain-width}. As $V<k+1$ and $k\ge76$, the inequalities
+\[
+          (k-1)^3(k+5)>k^3(k+1),\qquad
+          k^3(k+6)>(k+1)^4
+\]
+give successive overlaps. The differences are respectively
+$k^3-12k^2+14k-5$ and $2k^3-6k^2-4k-1$, both positive in this range.
+Thus the component of $\mathcal K_{q+1}$ contains the left endpoint
+of cell $k-1$, namely
+\[
+      L=\frac{(k-1)^3V}{k+4}\le \frac{(V-1)^3V}{V+4}
+\]
+in coordinate $\alpha$, by monotonicity in $k$.
+
+We claim $X-\sqrt{L/Y}>3.5+2t$. With $u=1/V$,
+\begin{align*}
+ &(1-3.5u+10u^2)^2(1+4u)-(1-u)^3\\
+ &\hspace{2em}=u^2(1.25+60u-180u^2+400u^3)>0.
+\end{align*}
+Using \eqref{eq:chain-identity} we obtain
+\begin{align*}
+ X-\sqrt{L/Y}
+ &\ge t(3-3d+d^2)+(1+b)(1-d)(3.5-10/V)\\
+ &>2.92t+3.5-10/V+3b-4d.
+\end{align*}
+Here $d<1/42$, $b<1/24$ and $V>76$. By $X>Y$, $V>Y$ and
+\eqref{eq:chain-margin} the margin over $3.5+2t$ satisfies
+\[
+     0.92t+3b-4d-10/V
+       >(0.17Y-4)d+\frac{147/8-10}{Y}>0 .
+\]
+If $t<0.4$, the extended cell $f-2$ reaches beyond $X-3.5$
+by \eqref{eq:chain-right} with $e<1$.
+If $0.4\le t<0.88$, put $j=f-3$. Then
+$2jd>0.8(1-4/X)>0.75$ and $e_j<0.25$. Thus the right endpoint
+exceeds $X-4.125$, while $\sqrt{L/Y}<X-4.3$.
+This proves the connection for step two.
+
+\paragraph{Step four.}
+Take the four indices $f-1,f,f+1,f+2$ of target $(1,q)$ in
+stage $q+1$. For each, the upper limit in units of $C_q$ is
+$j+5$ since the width exceeds seven. Put $E=2.884$.
+The stage starts below $j+2$, and earlier competitors impose less
+than $j+1$. For the leader, $j\le X+2$, $dX<0.88$ and $X>107$
+give
+\[
+ \frac{j+1+b}{(1-d)^2}-j
+    \le\frac{25/24+1.76(1+2/107)}{(1-0.88/107)^2}<E .
+\]
+Thus $v_{\min}<j+E$ by \eqref{eq:chain-later}. These four
+intervals overlap successively, since for $j\ge f-1\ge106$,
+\[
+ j^3(j+6)-(j+1)^3(j+E)
+     >(3-E)j^3-12j^2-10j-3>0.
+\]
+The last inequality follows on division by $j^2$ and evaluation at
+$106$. Their left endpoints increase with $j$. At $f+2$ the
+chain reaches beyond $X+1-E/2=X-0.442$ in coordinate $z$ by
+\eqref{eq:chain-right}. This passes $z_1<X-0.45$.
+
+To attach the four intervals to the current core, first suppose
+$t<0.4$. For $j=f-2$ the combined cell across the two stages has
+$v_{\min}<j+1$ and $v_{\max}=j+5$. It meets the next cell because
+$j^3(j+6)>(j+1)^4$ for $j\ge4$.
+
+If $0.4\le t<0.88$, put $j=f-3$, so $e_j<0.25$ as above.
+We can pass directly to index $j+2=f-1$ in stage $q+1$ since
+\[
+ j^3(j+7)-(j+2)^3(j+0.25)
+   =0.75j^3-13.5j^2-11j-2>0
+\]
+for $j\ge104$. The new left endpoint is to the right of the first
+cell's left endpoint since $(j+2)^3(j+3)>j^3(j+7)$ and $X\ge j+3$.
+This proves Proposition~\ref{prop:chain}.\hfill$\square$
+
+\begin{corollary}\label{cor:five}
+Proposition~\ref{prop:chain} holds for all five rules. For each
+$q$ in its range the contributions $A_q$, $A_{q+1}$ and
+$S_{q+1}(1,q)$ are individually independent of the rule.
+In particular, for each rule a single component of the support
+contains every core from $24$ through $K$.
+\end{corollary}
+
+\begin{proof}
+For the rows in question, the candidate bounds and the windows
+before phase restrictions depend on the rule only through the maximum
+step of the target. That maximum agrees for all five rules by
+Lemma~\ref{lem:steps}. Lemma~\ref{lem:chain-phase} uses only a
+state attaining it and the actual positive steps of the competitors
+in that state, all of which divide eight. Thus the resulting
+projections agree, including when the secondary row is absent.
+The state may differ from cell to cell because the support is a union
+over states. Consecutive connections share a nonempty core, so their
+union lies in one component.
+\end{proof}
+
+This conclusion allows other components of the same rows to be
+disjoint from the cores. It gives no count of those components.

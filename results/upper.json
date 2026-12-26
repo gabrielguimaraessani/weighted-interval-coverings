@@ -1,0 +1,226 @@
+[
+  {
+    "rho": 2,
+    "v_order": [
+      8,
+      6,
+      4,
+      2,
+      0
+    ],
+    "P_minus_1": "0GEEE",
+    "P": "000GG",
+    "P_minus_j_c": 2,
+    "upper_bands": 3,
+    "m_mod_32": [
+      4,
+      12,
+      20,
+      28
+    ]
+  },
+  {
+    "rho": 3,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "0GGEE",
+    "P": "000GG",
+    "P_minus_j_c": 2,
+    "upper_bands": 4,
+    "m_mod_32": [
+      27,
+      29
+    ]
+  },
+  {
+    "rho": 6,
+    "v_order": [
+      8,
+      6,
+      4,
+      2,
+      0
+    ],
+    "P_minus_1": "0GEEE",
+    "P": "000GG",
+    "P_minus_j_c": 2,
+    "upper_bands": 3,
+    "m_mod_32": [
+      10,
+      14,
+      26,
+      30
+    ]
+  },
+  {
+    "rho": 11,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "0GEEE",
+    "P": "000GG",
+    "P_minus_j_c": 2,
+    "upper_bands": 3,
+    "m_mod_32": [
+      25,
+      31
+    ]
+  },
+  {
+    "rho": 18,
+    "v_order": [
+      8,
+      6,
+      4,
+      2,
+      0
+    ],
+    "P_minus_1": "CGEEE",
+    "P": "00GGE",
+    "P_minus_j_c": 2,
+    "upper_bands": 3,
+    "m_mod_32": [
+      0,
+      8,
+      16,
+      24
+    ]
+  },
+  {
+    "rho": 19,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "0GEEE",
+    "P": "000GE",
+    "P_minus_j_c": 2,
+    "upper_bands": 2,
+    "m_mod_32": [
+      5,
+      19
+    ]
+  },
+  {
+    "rho": 27,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "0EEEE",
+    "P": "00GGE",
+    "P_minus_j_c": 1,
+    "upper_bands": 2,
+    "m_mod_32": [
+      1,
+      23
+    ]
+  },
+  {
+    "rho": 35,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "0EEEE",
+    "P": "00GEE",
+    "P_minus_j_c": 1,
+    "upper_bands": 1,
+    "m_mod_32": [
+      11,
+      13
+    ]
+  },
+  {
+    "rho": 38,
+    "v_order": [
+      8,
+      6,
+      4,
+      2,
+      0
+    ],
+    "P_minus_1": "CEEEE",
+    "P": "0GGEE",
+    "P_minus_j_c": 1,
+    "upper_bands": 2,
+    "m_mod_32": [
+      2,
+      6,
+      18,
+      22
+    ]
+  },
+  {
+    "rho": 43,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "0EEEE",
+    "P": "00GEE",
+    "P_minus_j_c": 1,
+    "upper_bands": 1,
+    "m_mod_32": [
+      9,
+      15
+    ]
+  },
+  {
+    "rho": 51,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "CEEEE",
+    "P": "00GEE",
+    "P_minus_j_c": 1,
+    "upper_bands": 1,
+    "m_mod_32": [
+      3,
+      21
+    ]
+  },
+  {
+    "rho": 59,
+    "v_order": [
+      9,
+      7,
+      5,
+      3,
+      1
+    ],
+    "P_minus_1": "CEEEE",
+    "P": "0GGEE",
+    "P_minus_j_c": 1,
+    "upper_bands": 2,
+    "m_mod_32": [
+      7,
+      17
+    ]
+  }
+]

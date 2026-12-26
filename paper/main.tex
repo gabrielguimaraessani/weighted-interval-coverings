@@ -1,0 +1,715 @@
+% Compile from paper/ with pdfLaTeX. No shell escape, external figures or BibTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tikz,microtype}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=15pt,headsep=12pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{173450}
+\definecolor{sea}{HTML}{006E6D}
+\definecolor{rust}{HTML}{AD4A23}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Weighted interval coverings from period-two quadratic irrationals},
+ pdfauthor={Gabriel Magalhães Nunes Guimarães},
+ pdfsubject={Connected components of a finite interval model},
+ pdfkeywords={continued fractions, quadratic irrationals, interval coverings, periodicity}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{G.\ M.\ N.\ Guimarães}}
+\fancyhead[R]{\small\textit{Weighted interval coverings}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\W}{\mathcal W}
+\newcommand{\supp}{\mathcal S}
+\newcommand{\low}{B_{\mathrm{low}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\setlength\emergencystretch{1.4em}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea} PREPRINT\quad / \quad VERSION 1.0.0}
+\hfill{\small 24 December 2026}
+\par\smallskip\hrule height .65pt
+\begin{center}
+\vspace{3mm}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}
+Weighted interval coverings from\\period-two quadratic irrationals\par}
+\vspace{3mm}
+{\large Gabriel Magalhães Nunes Guimarães\par}
+\smallskip
+{\small\href{https://orcid.org/0000-0001-6289-2233}{ORCID 0000-0001-6289-2233}
+\quad$\cdot$\quad For independent review}
+\end{center}
+
+\begin{abstract}
+We study the number of connected components of a finite union of
+intervals associated with the regular continued fraction
+$[\overline{m,2}]$. Five weight rules assign different modular
+constraints to the same rows. For every integer $m\ge84$, we show
+that one component connects a specified interval in stage $24$ to
+the central stage. We identify its right endpoint and prove that
+the number of components above it is independent of the rule and
+has least period $32$. The proof reduces the upper count to at most
+ten intervals and uses integer polynomial comparisons. The total
+count is thereby reduced to a question about the lower part of the
+union. Exact enumeration for all five rules and $84\le m\le401$
+supports a formula predicting agreement from $m=338$ onward.
+The formula for the total count remains conjectural.
+\end{abstract}
+
+\smallskip
+\noindent{\small\textbf{Keywords.} Periodic continued fractions, quadratic
+irrationals, interval coverings, connected components, exact computation.}
+
+\section{The counting problem}\label{sec:intro}
+
+Imagine marking closed intervals on a line, merging any two that
+overlap or share an endpoint. How many separate pieces remain?
+Here the intervals are generated in stages. Their endpoints depend
+on an integer $m$ and on a rule governing which parts of a time
+window can be used. Call each connected piece a \emph{band}.
+The five rules can give different answers even when their individual
+rows have identical maximum steps.
+
+The following counts illustrate the question. A rule such as $214$
+denotes the triple $(2,1,4)$. Each entry counts bands of the entire
+union defined in Section~\ref{sec:model}.
+\begin{center}
+\small
+\begin{tabular}{r@{\qquad}rrrrr}
+\toprule
+$m$ & $214$ & $224$ & $241$ & $242$ & $244$\\
+\midrule
+85  & 5 & 5 & 5 & 5 & \textbf{6}\\
+336 & 8 & 8 & 8 & 8 & 8\\
+337 & 6 & 6 & 6 & 6 & \textbf{7}\\
+338 & 6 & 6 & 6 & 6 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $337$ one extra band distinguishes the last rule. At $338$
+all five counts agree. The question is whether they continue to
+agree as $m$ grows and why a period of $32$ should appear at all.
+
+\subsection{Arithmetic setting and scope}
+
+The regular continued fraction $[\overline{m,2}]$ supplies two
+ingredients. Its consecutive convergents yield a finite collection of
+states modulo four. Its other complete quotient
+$\lambda=[\overline{2,m}]$ gives a height and a quadratic norm for
+each primitive integer pair. The model combines these ingredients
+through a cubic change of variable. In particular, at the central
+stage an endpoint index is controlled by the integer part of a
+quadratic polynomial divided by $64$. Its remainder already has
+period $32$ in $m$. Showing that this period survives the merging of
+intervals is a separate issue.
+
+Related arithmetic questions concern the inhomogeneous spectrum of
+period-two quadratics, studied by Pinner~\cite{pinner}, and best
+rational approximations under parity restrictions, studied by
+Kim, Lee and Liao~\cite{kim}. The object here is the finite union
+specified below, including its cutoffs. We make no identification
+with a classical approximation spectrum or with a construction
+in which the cutoffs have been removed. The restriction $m\ge84$
+is a hypothesis throughout. We do not assert its optimality.
+
+\subsection{Organization}
+
+Section~\ref{sec:model} defines the union and its five rules.
+Section~\ref{sec:main} states the decomposition and isolates the
+remaining conjecture. Section~\ref{sec:examples} explains the two
+geometric issues behind the proof, and Section~\ref{sec:computation}
+describes the enumeration. Appendix~\ref{app:chain} establishes the
+connection across stages, including the effect of competing rows.
+Appendix~\ref{app:upper} counts the bands above this component.
+
+\section{The finite interval model}\label{sec:model}
+
+\subsection{Heights and time scales}
+
+Fix an integer $m\ge84$. Put $\Delta=m(m+2)$, $s=\sqrt{\Delta}$ and
+\[
+ \lambda=1+s/m=1+\sqrt{1+2/m},\qquad K=\lfloor m/2\rfloor .
+\]
+Since $m\lambda^2-2m\lambda-2=0$ and $\lambda>2$, we have
+$\lambda=2+1/(m+1/\lambda)$ and $m+1/\lambda=[\overline{m,2}]$.
+For a primitive row $R=(p,q)$ with $p>0$ put
+\begin{align*}
+ h_R&=p+q\lambda, &
+ N_R&=mp^2+2mpq-2q^2=h_R(pm-2q/\lambda),\\
+ C_R&=\frac{16\Delta h_R^3}{N_R^2}, &
+ d_2(R)&=\frac{4h_R}{C_R}=\frac{(pm-2q/\lambda)^2}{4\Delta}.
+\end{align*}
+Only rows with $h_R,N_R>0$ will be used. If $\bar h_R$ denotes the
+quadratic conjugate, then $N_R=m h_R\bar h_R$. Thus the normalization
+$h_R^3/C_R=N_R^2/(16\Delta)$ is rational.
+
+The leading row of stage $i$ is $(1,i)$. We abbreviate
+\begin{align*}
+ H_i&=1+i\lambda, & Z_i&=H_{i+1}, & a_i&=m-2i/\lambda,\\
+ N_i&=H_i a_i, & C_i&=C_{(1,i)}, & Y_i&=H_i^3/C_i,\qquad X_i=Z_i^3/C_i .
+\end{align*}
+For this row the normalized time $\tau/C_i$ lies between
+$Y_i$ and $X_i$. The integer $K$ maximizes $N_i=m+2i(m-i)$.
+When $m$ is odd the next stage ties it. We call $K$ the peak stage.
+
+\subsection{Joint step assignments}
+
+Let $\W_4=\{214,224,241,242,244\}$. Write $w=(2,b,c)$ for a rule.
+Start with $U=(u,v)=(m,1)$ and $V=(r,z)=(2m+1,2)$, the numerator
+and denominator vectors of the first two convergents. Iterate
+\[
+ U'=U+mV,\qquad V'=V+2U'
+\]
+modulo four, stopping just before a pair repeats. These are two
+successive continued fraction updates. For each pair and each
+$\nu\in\{1,3\}$, one \emph{state} assigns steps simultaneously to
+all rows by
+\[
+ \kappa_R=\nu(pu+qr)(pv+qz)\bmod 4,\qquad
+ \sigma_R=\begin{cases}
+  2&\kappa_R=0,2,\\ b&\kappa_R=1,\\ c&\kappa_R=3 .
+ \end{cases}
+\]
+A cell may use any one state. Its target and competitors must use
+that same state.
+
+\begin{lemma}\label{lem:steps}
+For each fixed row the maximum step over all states is the same
+for all five rules. In particular the maximum for $(1,i)$ is
+\[
+ s_i=\begin{cases}
+ 2 & m\ \text{and }i\ \text{both even},\\
+ 4 & \text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+An even product gives step two. For an odd product, changing $\nu$
+exchanges residues $1$ and $3$, and $\max(b,c)=4$ in every rule.
+Modulo two, $(v,r,z)=(1,1,0)$ is invariant and $u'=u+m$.
+The product for $(1,i)$ has parity $u+i$. For even $m$, $u$ stays
+even. For odd $m$ it takes both parities.
+\end{proof}
+
+\subsection{Stages and rows}
+
+For $0\le i<m$ use the open time interval
+$(\ell_i,Z_i^3)$ with $\ell_i=\max(H_i^3,C_i)$. Skip an empty
+interval. In addition to the leading row, retain all primitive
+integer pairs $R=(p,q)$ satisfying
+\begin{equation}\label{eq:rows}
+\begin{gathered}
+ 1\le p\le6,\quad -p<q\le i,\quad 0<h_R<Z_i,\quad N_R>0,\\
+ (p^2-1)H_i^2 d_2(1,i)<36,\qquad
+ \ell_i\bigl(d_2(R)-d_2(1,i)\bigr)<36 h_R .
+\end{gathered}
+\end{equation}
+Here and below $d_2(1,i)$ means $d_2((1,i))$. Negative values of
+$q$ are permitted by these tests. Cut the stage at every retained
+$h_R^3$ strictly inside it. In a resulting open slice $(a,b')$ use
+the rows with $h_R^3\le a$. These include the leading row.
+
+\subsection{Cells, phases and projection}\label{sec:cells}
+
+For each slice let $M=\lceil b'/C_i\rceil-1$. Choose a target row
+$R$ in the slice, an integer $j\ge1$, and a state. The weight
+$W=jh_R$ must satisfy $W\le M H_i$. If $q=0$ and $i>0$, impose
+also $kH_i-9<j\le kH_i$ for some integer $1\le k\le M$.
+The bounds on the rows and indices are part of the definition.
+
+For each other row $R'$ in the slice put $k_{R'}=\lceil W/h_{R'}\rceil$.
+A time $\tau\in(a,b')$ must satisfy
+\begin{equation}\label{eq:times}
+ jC_R<\tau<(j+1+\sigma_R)C_R,\quad
+ \tau<64W^3,\quad
+ \tau>k_{R'} C_{R'}\quad\text{for every }R'\ne R .
+\end{equation}
+For a row $D=(p_D,q_D)$ write $\phi_D=p_D x+q_D y$ for two
+common real variables $x,y$, taken modulo eight. Write
+$[u]_d=u-d\lfloor u/d\rfloor$. With $v_D=\tau/C_D$,
+the target condition is
+\begin{equation}\label{eq:target}
+ \max(0,v_R-j-1)<[\phi_R]_{\sigma_R}<\min(v_R-j,\sigma_R).
+\end{equation}
+A competitor is active when $v_{R'}<k_{R'}+\sigma_{R'}$. For
+all active competitors require
+\begin{equation}\label{eq:other}
+ 0<[\phi_{R'}]_{\sigma_{R'}}<v_{R'}-k_{R'} .
+\end{equation}
+The pair $(x,y)$ may vary with $\tau$. The time bound in
+\eqref{eq:times} still applies to an inactive competitor.
+
+\begin{definition}\label{def:support}
+Project feasible times by $\alpha=W^3/\tau$. We split at changes
+of activity, project the open windows of positive length and take
+the closure of each resulting interval. For fixed $i,R,j$, the
+union over slices and states is the \emph{cell} $I_i(R,j)$. Set
+\[
+ S_i(R)=\bigcup_j I_i(R,j),\quad
+ A_i=S_i(1,i),\quad
+ \supp(m,w)=\bigcup_{i=0}^{m-1}\ \bigcup_R S_i(R),\quad
+ B(m,w)=\#\pi_0\bigl(\supp(m,w)\bigr).
+\]
+Here $\pi_0$ denotes connected components. We write $S_i(p,q)$ for
+$S_i((p,q))$. Absent rows contribute the empty set.
+\end{definition}
+
+All these unions are finite unions of closed intervals in
+$[1/64,\infty)$. Indeed the row, state and weight bounds are finite.
+In a fundamental box for $(x,y)$ each residue constraint has finitely
+many translates. Each fixed choice gives linear inequalities in
+$x,y,\tau$ and hence an interval upon projection to $\tau$.
+The change of variable reverses the endpoints. Isolated time values
+are discarded, while projected intervals meeting at an endpoint
+are merged.
+
+\section{A decomposition of the band count}\label{sec:main}
+
+For $24\le i\le K$ select the following part of the leading row,
+called its \emph{core}, given by
+\[
+ \mathcal K_i=
+ \bigcup_{j=\lceil Y_i\rceil}^{\lfloor X_i\rfloor-3} I_i((1,i),j).
+\]
+The last three indices are deliberately left out. Their upper
+time bounds may be truncated by the end of the stage, leaving
+a gap between neighboring cells. Write
+\begin{equation}\label{eq:peak}
+ y=m^2+8m+18,\quad P=\lfloor y/64\rfloor,\quad
+ \rho=y-64P,\quad r=m\bmod32 .
+\end{equation}
+In this section $y$ is the integer in \eqref{eq:peak}, independent
+of the phase coordinates. Define the lower count by
+\[
+ \low(m,w)=\#\pi_0\bigl(\supp(m,w)\cap[0,Y_{24}^3]\bigr).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $m\ge84$ and $w\in\W_4$. Each $\mathcal K_i$ is an interval
+containing $Y_i^3$. A single component of $\supp(m,w)$ contains
+all the cores, and its right endpoint is
+\[
+ T=j_c^2Y_K,\qquad j_c=
+ \begin{cases}
+ P-2 & \rho\le 19,\\
+ P-1 & \rho\ge 27.
+ \end{cases}
+\]
+The number of components strictly above $T$ is the function $t(r)$
+in Table~\ref{tab:residues}. Its least period in $m$ is $32$, and
+\begin{equation}\label{eq:decomp}
+                B(m,w)=\low(m,w)+t(r).
+\end{equation}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Residues of the peak polynomial and the upper count.
+The last column gives the total under the condition $\low=4$.}
+\label{tab:residues}
+\small
+\begin{tabular}{r@{\quad}l@{\qquad}ccc}
+\toprule
+$\rho$ & $r=m\bmod32$ & $P-j_c$ & $t(r)$ & $4+t(r)$\\
+\midrule
+2 & 4, 12, 20, 28 & 2 & 3 & 7 \\
+3 & 27, 29 & 2 & 4 & 8 \\
+6 & 10, 14, 26, 30 & 2 & 3 & 7 \\
+11 & 25, 31 & 2 & 3 & 7 \\
+18 & 0, 8, 16, 24 & 2 & 3 & 7 \\
+19 & 5, 19 & 2 & 2 & 6 \\
+27 & 1, 23 & 1 & 2 & 6 \\
+35 & 11, 13 & 1 & 1 & 5 \\
+38 & 2, 6, 18, 22 & 1 & 2 & 6 \\
+43 & 9, 15 & 1 & 1 & 5 \\
+51 & 3, 21 & 1 & 1 & 5 \\
+59 & 7, 17 & 1 & 2 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:peak}
+At the peak stage, $P+1/32<X_K<P+1-1/128$.
+In particular $P$ is the largest integer $j$ with $jC_K<Z_K^3$.
+\end{lemma}
+
+\begin{proof}
+Write $s=\sqrt{m(m+2)}$ and $e=m-2K$. Since $1/\lambda=(s-m)/2$,
+\[
+  \frac{H_K}{\lambda}=\frac{s-e}{2},\qquad
+  \frac{Z_K}{\lambda}=\frac{s-e+2}{2},\qquad
+  N_{K}=\frac{s^2-e}{2}.
+\]
+Substituting in the formula for $C_{K}$ gives
+\[
+  64X_K=\frac{(s^2-e)^2}{s^2}
+         \left(\frac{s-e+2}{s-e}\right)^3.
+\]
+Set $d=m+1-s=1/(m+1+s)$. Using $y=s^2+6m+18$ and expanding
+the preceding expression, we obtain
+\[
+  64X_K-y=
+  \begin{cases}
+     8/s-6d, & e=0,\\[2pt]
+     4+32/(s-1)-6/s-1/s^2-6d, & e=1.
+  \end{cases}
+\]
+As $s>84$ and $0<d<1/s$, the even expression lies between
+$2/s$ and $8/s$. The odd expression is greater than
+$4-12/s-1/s^2>0$ and less than $4+32/83<9/2$.
+
+Now $y=(m+4)^2+2$. The only square residues modulo $16$ are
+$0,1,4,9$, so $y\bmod 16\in\{2,3,6,11\}$. Consequently
+$2\le y-64P\le 48+11=59$. Combining these estimates gives
+\[
+  2<64(X_K-P)=(y-64P)+(64X_K-y)<59+9/2.
+\]
+Dividing by $64$ proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:chain} and Corollary~\ref{cor:five}
+in Appendix~\ref{app:chain} join successive cores. In particular
+the same component contains $Y_{24}^3$ and $Y_K^3$.
+Using Lemma~\ref{lem:peak}, Proposition~\ref{prop:upper} in
+Appendix~\ref{app:upper} locates the right endpoint of this
+component and gives the upper count. A connected subset of the
+line contains the interval between any two of its points. Thus
+$[Y_{24}^3,T]\subseteq\supp(m,w)$. Cutting at $Y_{24}^3$ retains
+the central component once and removes precisely the $t(r)$ bands
+above it. This proves \eqref{eq:decomp}.
+
+Finally $y(m+32)-y(m)=64(m+20)$, so $\rho$ and $t$ have period
+$32$. A smaller period would induce a period on the cyclic group
+of order $32$ dividing $16$, by taking its greatest common divisor
+with $32$. This would force $t(11)=t(27)$, contrary to the
+values $1$ and $4$ in Table~\ref{tab:residues}.
+\end{proof}
+
+\subsection{The remaining lower count}
+
+\begin{conjecture}\label{conj:low}
+For every integer $m\ge84$ and $w\in\W_4$,
+\begin{equation}\label{eq:low}
+ \low(m,w)=4+\varepsilon(m,w),\qquad
+ \varepsilon(m,w)=
+ \begin{cases}
+ 1 & 84\le m\le337\ \text{and }(m\ \text{even or }w=244),\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{conjecture}
+
+By \eqref{eq:decomp}, the conjecture is equivalent to the formula
+$B(m,w)=4+t(r)+\varepsilon(m,w)$. It would give $338$ as the
+least threshold in our range for permanent agreement of all five
+counts, since the rules differ at $337$. The lower count concerns
+the intersection of the \emph{entire} support with a fixed interval
+for each $m$. Restricting the stage index to $i\le24$ would require
+a separate argument excluding contributions from later stages.
+
+\clearpage
+\section{Two local tests}\label{sec:examples}
+
+\subsection{Why adjacent leading rows can be insufficient}
+
+Take $m=1000$ and $w=244$. The leading rows of stages $27$ and $28$
+have a nonempty intersection, yet the components containing their
+cores remain separate in $A_{27}\cup A_{28}$. Figure~\ref{fig:bridge}
+shows the distinction. The cell $j=197$ in $A_{27}$ meets the cell
+$j=191$ in $A_{28}$, but a gap separates it from $j=196$ in $A_{27}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.033cm,y=.58cm,font=\small]
+\foreach \x in {6800,6850,6900,6950,7000,7050}{
+ \draw[black!14] (\x-6760,-.45)--(\x-6760,4.4);
+ \node[below,font=\footnotesize] at (\x-6760,-.52) {\x};
+}
+\fill[rust,opacity=.14] (103.067,-.45) rectangle (108.498,4.45);
+\foreach \ya/\lo/\hi/\col/\labeltext in {
+4/4.431/103.067/ink/{27,\ 27,\ 196},
+3/108.498/174.658/ink/{27,\ 27,\ 197},
+2/123.856/207.871/sea/{28,\ 28,\ 191},
+1/196.687/305.385/sea/{28,\ 28,\ 192},
+0/77.558/201.308/rust/{28,\ 27,\ 198}}{
+ \node[anchor=east,text=\col] at (-1,\ya) {$(\labeltext)$};
+ \draw[draw=\col,line width=2.3pt] (\lo,\ya)--(\hi,\ya);
+ \fill[\col] (\lo,\ya) circle (2.2pt);
+ \fill[\col] (\hi,\ya) circle (2.2pt);
+}
+\node[anchor=east,font=\footnotesize] at (-1,-.93) {$\alpha/1000$};
+\end{tikzpicture}
+\caption{Five projected cells at $m=1000$, labelled by $(i,q,j)$
+for target $(1,q)$. The final row uses the preceding target in the
+next stage. It spans the shaded gap and meets both leading components.
+Positions are rounded for display.}\label{fig:bridge}
+\end{figure}
+
+More precisely, the gap endpoints in the two-row union are
+\[
+ R=\frac{(196H_{27})^3}{204C_{26}}<6\,863\,068,\qquad
+ L=\left(\frac{197H_{27}}{H_{28}}\right)^3>6\,868\,497 .
+\]
+Indeed $\lceil196H_{27}/H_{26}\rceil=204$. For $A_{27}$ the indices
+$j\le195$ end at most at $195^2Y_{27}<R$, and those with $j\ge197$
+start at least at $L$. For $A_{28}$, indices $j\le190$ end at
+most at $190^3<R$. Indices $j\ge191$ start at least at
+$191^3Y_{28}/194>L$, since the maximum step is two. Direct
+projection gives $R,L$ for the indicated cells. The cell
+$I_{28}((1,27),198)$ crosses the gap and meets the leading cell
+with $j=192$ in stage $28$. The exact endpoints and comparisons
+are reproducible with \code{contacts.py --witness}.
+
+\subsection{An endpoint crossing at the proposed threshold}
+
+Two small indices give a local explanation for the value $338$.
+For the moment consider just the expressions
+\[
+ L_3=\frac{27H_2^3}{\max(H_3^3,3C_3)},\qquad
+ U_2=\frac{125H_1^3}{H_3^3}.
+\]
+The subscripts record the stages. At $m=337,338$ for rule $244$,
+direct projection identifies $L_3$ with the \emph{right} endpoint
+of $I_3((1,2),3)$ and $U_2$ with the \emph{left} endpoint of
+$I_2((1,1),5)$.
+
+\begin{proposition}\label{prop:cross}
+For integers $m\ge84$, the expressions satisfy $L_3<U_2$ up to
+and including $337$, and $L_3>U_2$ from $338$ onward.
+\end{proposition}
+\begin{proof}
+We have $3C_3/H_3^3=48m(m+2)/(7m-18)^2$. The polynomial
+$m^2-348m+324$ shows that $3C_3>H_3^3$ for $84\le m\le347$
+and $3C_3<H_3^3$ for $m\ge348$. In the latter range the ratio
+is $(3H_2/(5H_1))^3>1$ since $\lambda>2$. In the former, set
+$x=1/m$. The ratio and its logarithmic derivative in $x$ are
+\[
+ \frac{L_3}{U_2}=
+ \frac{9(7-18x)^2}{2000(1+2x)}
+       \left(\frac{H_2}{H_1}\right)^3,\qquad
+ \frac{3}{\sqrt{1+2x}\,H_1H_2}-\frac{36}{7-18x}-\frac{2}{1+2x}<0.
+\]
+Thus the ratio increases with $m$ on the first range. At $337$
+and $338$ respectively, the values of
+$\lfloor10^8\sqrt{1+2/m}\rfloor$ are $100296296$ and $100295421$,
+as can be checked by squaring. Since $H_2/H_1$ increases with
+$\lambda$, substituting the upper bound $1+100296297/10^8$
+at $337$ gives a ratio below one. The lower bound
+$1+100295421/10^8$ at $338$ gives a ratio above one.
+\end{proof}
+
+The two differences $L_3-U_2$ are approximately $-0.00024738$
+and $+0.00035435$. A local endpoint crossing alone cannot decide
+the total count. Other cells may occupy the same gap or leave
+additional gaps elsewhere.
+
+\section{Exact computation and reproducibility}\label{sec:computation}
+
+\subsection{Projecting a cell}
+
+For fixed $m$ all time bounds and endpoints belong to
+$\mathbb Q(\sqrt{\Delta})$. The implementation represents elements as
+$(a+b\sqrt{D})/c$ with integers $a,b,c$, $c>0$ and $D=4\Delta$.
+Opposite signs in $a+b\sqrt D$ are resolved by comparing $a^2$ and
+$b^2D$. Floors use integer square roots. In particular, the test for
+whether two closed intervals meet uses no numerical tolerance.
+
+For a fixed target, first apply \eqref{eq:times} with its maximum
+step. The weight bound and the time bounds restrict $j$ to
+\[
+ \max(1,\lfloor a/C_R\rfloor-s_R)\le j\le
+ \min\bigl(\lceil b'/C_R\rceil-1,\lfloor M H_i/h_R\rfloor\bigr),
+\]
+where $s_R$ denotes the maximum step for $R$.
+Enforce the extra condition on $q=0$ separately. When enumerating
+rows at fixed $p$, one can stop as $q$ decreases once the internal
+test in \eqref{eq:rows} fails, since $d_2(R)$ increases and $h_R$
+decreases. The bound involving $p^2-1$ is monotone in $p$.
+
+For $\tau\le(j+1)C_R$, small positive $x$ and $y=0$ work in the
+interior. Beyond this point choose one state at a time and split at
+step boundaries. The following observations justify the phase routine.
+
+\begin{itemize}
+\item With at most two constrained rows, the required phases can
+be prescribed freely. Distinct primitive rows with $p>0$ are
+linearly independent in pairs.
+\item For three rows $D_1,D_2,D_3$, put
+$c_1=\det(D_2,D_3)$ and define $c_2,c_3$ cyclically. The image
+of the two phase variables is the plane
+$\sum c_i\phi_{D_i}=0$. For open allowable intervals $J_i$ of
+residues, solvability is equivalent to
+\[
+  \Bigl(\sum_{i=1}^3 c_i J_i\Bigr)\cap g\mathbb Z\ne\varnothing,
+  \qquad g=\gcd_{1\le i\le3}|c_i\sigma_{D_i}|.
+\]
+Indeed integer translates change the sum by precisely $g\mathbb Z$.
+The endpoints of the interval sum are affine in $\tau$ on a slice.
+\item With more rows, an integral shear replaces each $q$ by
+$q-pu$ for a fixed integer $u$, changing the first phase coordinate
+by $uy$. Enumerate all translates meeting the box $(0,8)^2$ and
+eliminate the phase variables by Fourier--Motzkin elimination
+\cite{cheung}. Each strict lower bound must be strictly below each
+upper bound. An interior solution can be perturbed off the box
+boundaries and then reduced modulo eight.
+\end{itemize}
+
+The joint enumeration uses an additional sufficient test common to
+the five rules. Choose a state maximizing the target step and try
+all phases without translates. Impose $0<\phi_{R'}<v_{R'}-k_{R'}$
+even for an inactive competitor. This is a sufficient condition
+because the bound for an active competitor is below its step.
+It can therefore give a common subset of the support. Every unresolved
+window whose projected range is not yet covered is then processed
+with the full joint assignments of each rule. A projected outer
+bound is discarded only if a known component contains it.
+
+\subsection{Finite evidence}
+
+The enumeration covers $318$ consecutive values of $m$ and five
+rules, with one count per pair. Table~\ref{tab:counts} gives the
+frequency of each observed count. All $1\,590$ pairs agree with
+\eqref{eq:decomp} and \eqref{eq:low}, including two complete
+cycles starting at the proposed threshold (Figure~\ref{fig:blocks}).
+\begin{table}[htbp]
+\centering
+\caption{Number of pairs $(m,w)$ with each observed value of $B$.}
+\label{tab:counts}
+\begin{tabular}{lrrrrrr}
+\toprule
+Range of $m$ & $B=5$ & $6$ & $7$ & $8$ & $9$ & Total\\
+\midrule
+$84$--$337$  &192&236&266&560&16&1\,270\\
+$338$--$401$ &60&100&140&20&0&320\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A closer comparison is possible because the data retain the
+endpoints. In this finite range, all five lists of bands agree
+at each even $m$ and at every $m\ge338$. For each of the $127$
+odd values from $85$ through $337$, the first four rules have
+identical lists. The list for $244$ is obtained by deleting an
+open interval from the fourth band, splitting it into two.
+At $m=337$ this interval is precisely $(L_3,U_2)$, approximately
+$(9.83108579,9.83133317)$. This description concerns the observed
+unions and is stronger than equality of counts.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.408cm,y=.565cm,font=\footnotesize]
+ \foreach \v in {5,6,7,8,9}{
+  \draw[black!15] (-.65,\v)--(31.65,\v);
+  \node[anchor=east] at (-.78,\v){\v};
+ }
+ \node[anchor=east] at (-.78,9.8){$B$};
+ \foreach \a/\b in {0/6,1/6,2/7,3/5,4/6,5/6,6/7,7/7,8/7,9/8,10/7,11/8,12/7,13/7,14/7,15/6,16/6,17/5,18/7,19/6,20/6,21/6,22/7,23/5,24/7,25/5,26/7,27/5,28/7,29/5,30/7,31/6}{
+  \draw[black!35] (\a,\b)--(\a,\b+1);
+  \fill[sea] (\a,\b) circle (2.35pt);
+  \draw[rust,line width=.9pt] (\a-.135,\b+.89) rectangle (\a+.135,\b+1.11);
+ }
+ \foreach \a in {0,4,8,12,16,20,24,28,31}{
+  \node at (\a,4.42){\a};
+ }
+ \node[anchor=west] at (31.6,4.42){$k$};
+ \draw[rust,line width=.9pt] (1.86,9.72) rectangle (2.14,9.94);
+ \node[anchor=west] at (2.4,9.83){$m=306+k$, rule $244$};
+ \fill[sea] (17,9.83) circle (2.35pt);
+ \node[anchor=west] at (17.4,9.83){$m=338+k$, all five rules};
+\end{tikzpicture}
+\caption{Two blocks aligned by residue modulo $32$. Each pair
+has the same upper count. The extra lower band of rule $244$ in
+the earlier block accounts for the vertical separation. The block
+starting at $370$ repeats the filled circles.}\label{fig:blocks}
+\end{figure}
+
+The two enumerators agree on every endpoint in a separate sample
+of $22$ pairs. They share the arithmetic and general phase routines,
+so the comparison tests the additional shortcuts of the joint
+enumeration. For a further check on the connectivity argument,
+the leading components meet directly for all $145$ adjacent pairs
+at $m=338$ under rule $244$. At $m=1000$ the figure is $473$ out
+of $476$. For $q=27,31,41$ a cell with target $(1,q)$ in stage
+$q+1$ suffices in each case, as in Figure~\ref{fig:bridge}.
+
+\subsection{Materials and verification}
+
+The companion archive contains the manuscript sources, Python
+programs, and data. The programs use the Python 3.12 standard
+library. Run the following commands from the archive root with
+assertions enabled.
+\begin{quote}\small
+\code{python3 -B experiments/test_model.py}\\
+\code{python3 -B experiments/verify.py}\\
+\code{python3 -B experiments/verify.py --full --workers 4}
+\end{quote}
+The second command checks the stored endpoints, the decomposition,
+the sample, the local examples and the polynomial comparisons.
+The third also rebuilds every result in a temporary directory.
+The component lists in \code{results/bands.json} precede the
+comparison with the conjecture. The polynomial signs in
+Appendix~\ref{app:upper} can be checked separately with
+\code{python3 -B experiments/upper.py}.
+
+\section{What remains open}\label{sec:open}
+
+Theorem~\ref{thm:main} reduces the open problem to counting the
+bands up to $Y_{24}^3$. This cutoff remains bounded as $m$ grows,
+since $Y_{24}<49^2/16$. A proof of Conjecture~\ref{conj:low} would
+need to locate the gaps in that interval and control all rows that
+could enter them. In particular it would have to explain why the
+extra band can persist at odd $m$ for rule $244$ when it is absent
+for the other four rules. The upper count, the connection of the
+cores and the scalar crossing in Proposition~\ref{prop:cross} are
+independent of the conjecture.
+
+\paragraph{Checks for independent review.}
+Three points are especially sensitive to the definition of the
+model. The phase argument in Lemma~\ref{lem:chain-phase} uses one
+state for a whole cell at a time. The interval of index
+$\lfloor X_i\rfloor$ need not belong to the component containing
+the core. Finally the comparison in Appendix~\ref{app:upper} fills
+an auxiliary interval only after establishing that its right
+endpoint belongs to the peak component. None of these steps
+requires a conjectural value of the lower count.
+
+\paragraph{Provenance and disclosure.}
+The finite model, its single-rule enumerator and the proposed
+total-count pattern originate in the author's working notes and
+code. This version gives the definitions, the arguments for the
+core and upper counts, and the accompanying computations together.
+It makes no priority claim for the external constructions or
+results cited. OpenAI ChatGPT and Codex assisted with drafting,
+developing and checking arguments, preparing code and running
+computations. The manuscript is circulated for independent review.
+
+\begin{thebibliography}{9}
+\bibitem{cheung} K.~Cheung,
+\emph{Fourier--Motzkin elimination method}, MATH 5801,
+Carleton University, Section~2.1,
+\href{https://people.math.carleton.ca/~kcheung/math/notes/MATH5801/02/2_1_fourier_motzkin.html}{course notes}.
+\bibitem{kim} D.~H.~Kim, S.~B.~Lee and L.~Liao,
+\emph{Odd-odd continued fraction algorithm}, 2020,
+\href{https://arxiv.org/abs/2002.06310}{\mbox{arXiv:2002.06310}}.
+\bibitem{pinner} C.~G.~Pinner,
+\emph{On the inhomogeneous spectrum of period two quadratics},
+2016, \href{https://arxiv.org/abs/1603.06179}{\mbox{arXiv:1603.06179}}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\input{chain}
+\clearpage
+\input{upper}
+\end{document}
