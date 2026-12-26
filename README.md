@@ -5,6 +5,10 @@
 **License:** CC-BY-4.0  
 **Repository:** https://github.com/gabrielguimaraessani/weighted-interval-coverings
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25643515.svg)](https://doi.org/10.5281/zenodo.25643515)
+
+**Preprint on Zenodo (v1.0.0):** [10.5281/zenodo.25643515](https://doi.org/10.5281/zenodo.25643515) ([record](https://zenodo.org/records/25643515)); all versions: [10.5281/zenodo.25643514](https://doi.org/10.5281/zenodo.25643514).
+
 [Read the preprint](paper/weighted-interval-coverings.pdf) · [Resumo em português](README.pt-BR.md) · [Single-rule calculations](experiments/DIRECT_COUNTS.md)
 
 The question is how many connected pieces remain after a family of closed intervals is merged. Each interval comes from a time window, an arithmetic row and a choice of simultaneous modular constraints. Five weight rules act on the same rows of the period-two family with second partial quotient 2. Section 2 gives the full finite definition.
@@ -88,7 +92,7 @@ The output is `paper/main.pdf`. The checked PDF is [weighted-interval-coverings.
 
 ## Citation and provenance
 
-Gabriel Magalhães Nunes Guimarães (2026). *Weighted interval coverings from period-two quadratic irrationals*. Preprint and accompanying code, version 1.0.0. [Citation metadata](CITATION.cff).
+Gabriel Magalhães Nunes Guimarães (2026). *Weighted interval coverings from period-two quadratic irrationals*. Preprint and accompanying code, version 1.0.0. DOI: [10.5281/zenodo.25643515](https://doi.org/10.5281/zenodo.25643515). [Citation metadata](CITATION.cff).
 
 The model, the original single-rule enumerator and the proposed total count come from the author's working material. The disclosure in Section 6 covers assistance with the manuscript, arguments, code and computations. This preprint is available for independent review.
 

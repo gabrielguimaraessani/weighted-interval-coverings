@@ -2,6 +2,8 @@
 
 **Licença:** CC-BY-4.0
 
+**Preprint no Zenodo (v1.0.0):** [10.5281/zenodo.25643515](https://doi.org/10.5281/zenodo.25643515) ([registro](https://zenodo.org/records/25643515)); todas as versões: [10.5281/zenodo.25643514](https://doi.org/10.5281/zenodo.25643514).
+
 [Preprint em inglês](paper/weighted-interval-coverings.pdf) · [Guia técnico](README.md)
 
 Imagine desenhar segmentos numa reta. Quando dois segmentos se tocam ou se sobrepõem, eles passam a formar uma única faixa. O problema é descobrir quantas faixas separadas restam no final. Os segmentos são determinados por um número inteiro e por cinco regras possíveis, todas ligadas à mesma fração contínua periódica.

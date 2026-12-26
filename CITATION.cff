@@ -9,6 +9,15 @@ authors:
     orcid: "https://orcid.org/0000-0001-6289-2233"
 license: CC-BY-4.0
 repository-code: "https://github.com/gabrielguimaraessani/weighted-interval-coverings"
+doi: "10.5281/zenodo.25643515"
+url: "https://zenodo.org/records/25643515"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25643515"
+    description: "The DOI of version 1.0.0 on Zenodo."
+  - type: doi
+    value: "10.5281/zenodo.25643514"
+    description: "The concept DOI of the work (all versions)."
 keywords:
   - periodic continued fractions
   - quadratic irrationals
@@ -16,7 +25,7 @@ keywords:
   - connected components
   - exact computation
 preferred-citation:
-  type: generic
+  type: article
   title: "Weighted interval coverings from period-two quadratic irrationals"
   authors:
     - family-names: "Guimarães"
@@ -24,4 +33,6 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0001-6289-2233"
   year: 2026
   version: "1.0.0"
+  doi: "10.5281/zenodo.25643515"
+  url: "https://doi.org/10.5281/zenodo.25643515"
   notes: "Preprint for independent review."
